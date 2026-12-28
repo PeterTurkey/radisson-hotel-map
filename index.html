@@ -89,12 +89,28 @@ const subHotelCount = hotels.filter(h =>
   (h.services?.[service] || []).includes(sub)
 ).length;
   
-  option(
-    opts,
-    sub + ' (' + subHotelCount + ' hotels)',
-    'subs',
-    JSON.stringify([service, sub])
-  );
+  const subKey = JSON.stringify([service, sub]);
+
+const isSelected = selected.subs.has(subKey);
+
+const previousCount = opts.children.length;
+
+option(
+  opts,
+  sub + ' (' + subHotelCount + ' hotels)',
+  'subs',
+  subKey
+);
+
+if (subHotelCount === 0 && !isSelected) {
+  const label = opts.children[previousCount];
+  const checkbox = label.querySelector('input');
+
+  checkbox.disabled = true;
+  label.style.opacity = '0.4';
+  label.style.cursor = 'not-allowed';
+}
+  
 }d.append(opts);target.append(d);}}
   function matchesExcept(h, excludeService = null, excludeSub = null) {
 
