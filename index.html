@@ -41,6 +41,19 @@
   }
 
 }
+
+/* Compact hotel map popups on phones; desktop remains unchanged. */
+@media (max-width: 680px) {
+  .leaflet-popup-content-wrapper { border-radius: 9px; padding: 1px; }
+  .leaflet-popup-content { width: min(250px, calc(100vw - 65px)) !important; margin: 9px 11px; font-size: 12px; line-height: 1.35; }
+  .hotel-popup { max-width: 100%; }
+  .hotel-popup > strong { font-size: 13px; line-height: 1.3; display: block; }
+  .hotel-popup p { margin: 5px 0; }
+  .popup-services { max-height: min(115px, 22dvh); margin: 5px 0 7px; }
+  .popup-services details { padding: 3px 0; }
+  .popup-services summary, .popup-services ul { font-size: 12px; }
+  .popup-services li { padding: 1px 0; }
+}
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
