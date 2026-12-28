@@ -7,6 +7,51 @@
 .hotel-popup{max-width:320px}.hotel-popup>strong{font-size:16px}.hotel-popup p{margin:8px 0}.popup-services{max-height:225px;overflow:auto;margin:7px 0 12px;border-top:1px solid #ddd}.popup-services details{padding:5px 0}.popup-services summary{font-size:13px}.popup-services ul{margin:5px 0 5px 15px;padding-left:8px;font-size:13px}.popup-services li{padding:2px 0}
 .filter-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.filter-tag{font-size:12px;border-radius:20px;background:#e5f2fc;border:1px solid #a9d2ef;color:#124c77;padding:5px 9px}.filter-tag:hover{background:#cde7fa}.filter-note{color:#637589;font-size:12px;margin:0 0 12px}
 
+/* Mobile layout: filters at top, map fills remaining space */
+@media (max-width: 680px) {
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+  }
+
+  header {
+    flex-shrink: 0;
+  }
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  aside {
+    width: 100%;
+    height: 25dvh;
+    max-height: none;
+    flex: 0 0 25dvh;
+    overflow-y: auto;
+  }
+
+  #map {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+}
+  
 /* Compact hotel popups on mobile */
 @media (max-width: 680px) {
 
