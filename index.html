@@ -5,7 +5,48 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Arial,sans-serif;color:#20344d;background:#f5f7fa}header{background:#153354;color:#fff;padding:13px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center}h1{margin:0;font-size:21px}#counter{font-weight:600;white-space:nowrap}.layout{display:flex;height:calc(100dvh - 57px);min-height:420px}aside{width:320px;flex-shrink:0;background:#fff;overflow-y:auto;border-right:1px solid #dbe3eb;padding:16px}#map{flex:1;min-width:0}label{cursor:pointer}.field{display:block;width:100%;padding:10px;border:1px solid #bdcad8;border-radius:7px;margin:7px 0 12px;font:inherit}button{cursor:pointer;border:1px solid #b9c8d6;border-radius:7px;background:#fff;padding:8px 12px;color:#153354;font-weight:600}button:hover{background:#edf4fa}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0078d4;outline-offset:2px}.actions{display:flex;gap:8px;margin:8px 0 16px}.actions button{flex:1}h2{font-size:17px;margin:18px 0 9px}details{border-top:1px solid #e2e8ef;padding:9px 0}summary{cursor:pointer;font-weight:650;list-style-position:outside;padding:3px}summary small{font-weight:400;color:#667b8d}.options{padding:8px 0 0 8px;max-height:260px;overflow:auto}.option{display:flex;gap:8px;align-items:flex-start;padding:4px 0;overflow-wrap:anywhere}.option input{margin-top:4px;accent-color:#1569a6}.empty{color:#637589;font-size:13px}.notice{color:#a52a2a;background:#fff0ef;padding:10px;display:none}.hint{font-size:12px;color:#667b8d;margin:4px 0 12px}.leaflet-popup-content{line-height:1.6}.leaflet-popup-content a{color:#005da8}@media(max-width:680px){header{padding:10px 12px}h1{font-size:17px}.layout{flex-direction:column;height:auto}aside{width:100%;max-height:42dvh;border-right:0;border-bottom:1px solid #ddd}#map{height:55dvh;min-height:350px}}
 .hotel-popup{max-width:320px}.hotel-popup>strong{font-size:16px}.hotel-popup p{margin:8px 0}.popup-services{max-height:225px;overflow:auto;margin:7px 0 12px;border-top:1px solid #ddd}.popup-services details{padding:5px 0}.popup-services summary{font-size:13px}.popup-services ul{margin:5px 0 5px 15px;padding-left:8px;font-size:13px}.popup-services li{padding:2px 0}
-.filter-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.filter-tag{font-size:12px;border-radius:20px;background:#e5f2fc;border:1px solid #a9d2ef;color:#124c77;padding:5px 9px}.filter-tag:hover{background:#cde7fa}.filter-note{color:#637589;font-size:12px;margin:0 0 12px}</style></head><body>
+.filter-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.filter-tag{font-size:12px;border-radius:20px;background:#e5f2fc;border:1px solid #a9d2ef;color:#124c77;padding:5px 9px}.filter-tag:hover{background:#cde7fa}.filter-note{color:#637589;font-size:12px;margin:0 0 12px}
+/* Compact hotel popups on mobile */
+@media (max-width: 680px) {
+
+  .leaflet-popup-content-wrapper {
+    max-width: 240px;
+    max-height: 240px;
+    border-radius: 10px;
+  }
+
+  .leaflet-popup-content {
+    width: 200px !important;
+    max-height: 200px;
+    overflow-y: auto;
+    margin: 10px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .hotel-popup > strong {
+    font-size: 13px;
+  }
+
+  .hotel-popup p {
+    margin: 5px 0;
+  }
+
+  .popup-services {
+    max-height: 110px;
+    overflow-y: auto;
+  }
+
+  .popup-services summary,
+  .popup-services ul {
+    font-size: 11px;
+  }
+
+  .leaflet-popup-close-button {
+    font-size: 20px !important;
+  }
+}
+</style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
 <label for="search"><strong>Search hotels</strong></label><input id="search" class="field" placeholder="Hotel name or city…" autocomplete="off">
