@@ -81,7 +81,18 @@ function drawServices(){const target=$('services'),query=$('serviceSearch').valu
   Object.prototype.hasOwnProperty.call(h.services || {}, service)
 ).length;
 
-summary.textContent = service + ' (' + hotelCount + ' hotels)';d.append(summary);const opts=document.createElement('div');opts.className='options';option(opts,'Any '+service+' service','services',service);for(const sub of shown)option(opts,sub,'subs',JSON.stringify([service,sub]));d.append(opts);target.append(d);}}
+summary.textContent = service + ' (' + hotelCount + ' hotels)';d.append(summary);const opts=document.createElement('div');opts.className='options';option(opts,'Any '+service+' service','services',service);for (const sub of shown) {
+  const hotelCount = hotels.filter(h =>
+    (h.services?.[service] || []).includes(sub)
+  ).length;
+
+  option(
+    opts,
+    sub + ' (' + hotelCount + ' hotels)',
+    'subs',
+    JSON.stringify([service, sub])
+  );
+}d.append(opts);target.append(d);}}
 function matches(h){const text=$('search').value.trim().toLowerCase();if(text&&!String(h.name+' '+h.country+' '+h.brand).toLowerCase().includes(text))return false;if(selected.countries.size&&!selected.countries.has(h.country))return false;if(selected.brands.size&&!selected.brands.has(h.brand))return false;if(selected.categories.size&&!selected.categories.has(h.brandCategory))return false;for(const s of selected.services)if(!Object.prototype.hasOwnProperty.call(h.services||{},s))return false;for(const item of selected.subs){const [s,sub]=JSON.parse(item);if(!(h.services?.[s]||[]).includes(sub))return false;}return true;}
 function drawActiveFilters(){const box=$('activeFilters');box.replaceChildren();const tags=document.createElement('div');tags.className='filter-tags';let total=0;for(const [type,set] of Object.entries(selected)){for(const value of set){total++;const b=document.createElement('button');b.type='button';b.className='filter-tag';let label=value;if(type==='subs'){const [service,sub]=JSON.parse(value);label=service+': '+sub;}else if(type==='services')label='Any '+value+' service';b.textContent=label+' ×';b.setAttribute('aria-label','Remove filter '+label);b.addEventListener('click',()=>{set.delete(value);drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries',$('countrySearch').value);drawOptions('brands',[...new Set(hotels.map(h=>h.brand))].sort(),'brands');drawOptions('categories',[...new Set(hotels.map(h=>h.brandCategory))].sort(),'categories');drawServices();renderMarkers();drawActiveFilters();});tags.append(b);}}if(total){const title=document.createElement('p');title.className='filter-note';title.textContent=total+' active filter'+(total===1?'':'s')+' (click a tag to remove)';box.append(title,tags);}}
 function renderMarkers(){layer.clearLayers();let n=0;for(const {hotel,marker} of markers){if(matches(hotel)){layer.addLayer(marker);n++;}}$('counter').textContent=n+' / '+hotels.length+' hotels';}
