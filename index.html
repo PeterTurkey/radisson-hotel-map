@@ -54,6 +54,47 @@
   .popup-services summary, .popup-services ul { font-size: 12px; }
   .popup-services li { padding: 1px 0; }
 }
+
+/* Modern header design */
+header {
+  background: #ffffff;
+  color: #1e293b;
+  padding: 14px 22px;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+}
+
+#counter {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  header {
+    padding: 10px 12px;
+  }
+
+  header h1 {
+    font-size: 16px;
+  }
+
+  #counter {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+}
+  
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
