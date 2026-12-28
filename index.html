@@ -157,7 +157,7 @@ function loadFilterUrl(){try{const raw=new URL(location.href).searchParams.get('
 function init(data){hotels=data;loadFilterUrl();const all=(field)=>[...new Set(hotels.map(h=>h[field]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b)));drawOptions('countries',all('country'),'countries');drawOptions('brands',all('brand'),'brands');drawOptions('categories',all('brandCategory'),'categories');drawServices();const bounds=[];for(const h of hotels){const lat=Number(h.latitude),lon=Number(h.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)continue;const marker=L.marker([lat,lon]);let link='';try{const u=new URL(h.website);if(['https:','http:'].includes(u.protocol))link='<br><a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">Visit hotel website ↗</a>';}catch(e){}const servicesHtml=Object.entries(h.services||{}).sort((a,b)=>a[0].localeCompare(b[0])).map(([service,subs])=>'<details><summary>'+esc(service)+' ('+subs.length+')</summary><ul>'+subs.map(sub=>'<li>'+esc(sub)+'</li>').join('')+'</ul></details>').join('');const popup='<div class="hotel-popup"><strong>'+esc(h.name)+'</strong><p>'+esc(h.brand)+'<br>'+esc(h.brandCategory)+'<br>'+esc(h.country)+'</p><b>Available services</b><div class="popup-services">'+(servicesHtml||'<p>No service information listed</p>')+'</div>'+link+'</div>';marker.bindPopup(popup,{
   maxWidth:340,
   minWidth:240,
-  autoClose:false,
+  autoClose:true,
   closeOnClick:false,
   autoPan:false
 });markers.push({hotel:h,marker});bounds.push([lat,lon]);}if(bounds.length)map.fitBounds(bounds,{padding:[25,25],maxZoom:5});renderMarkers();drawActiveFilters();}
