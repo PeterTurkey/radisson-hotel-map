@@ -84,9 +84,10 @@ function drawServices(){const target=$('services'),query=$('serviceSearch').valu
 
 
 summary.textContent = service + ' (' + hotelCount + ' hotels)';d.append(summary);const opts=document.createElement('div');opts.className='options';option(opts,'Any '+service+' service','services',service);for (const sub of shown) {
-  const hotelCount = hotels.filter(h =>
-    (h.services?.[service] || []).includes(sub)
-  ).length;
+  const subHotelCount = hotels.filter(h =>
+  matches(h) &&
+  (h.services?.[service] || []).includes(sub)
+).length;
 
   option(
     opts,
