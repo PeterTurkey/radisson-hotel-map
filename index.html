@@ -74,7 +74,7 @@ function init(data){hotels=data;loadFilterUrl();const all=(field)=>[...new Set(h
   maxWidth:340,
   minWidth:240,
   autoClose:true,
-  closeOnClick:false,
+  closeOnClick:true,
   autoPan:false
 });markers.push({hotel:h,marker});bounds.push([lat,lon]);}if(bounds.length)map.fitBounds(bounds,{padding:[25,25],maxZoom:5});renderMarkers();drawActiveFilters();}
 $('share').addEventListener('click',async()=>{const u=saveFilterUrl();try{await navigator.clipboard.writeText(u.href);$('shareStatus').textContent='Link copied!';}catch(e){window.prompt('Copy this link:',u.href);$('shareStatus').textContent='Copy the link above to share your results.';}});
