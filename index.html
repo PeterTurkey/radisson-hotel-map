@@ -46,6 +46,50 @@
     font-size: 20px !important;
   }
 }
+/* Mobile layout: filters at top, map fills remaining space */
+@media (max-width: 680px) {
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+  }
+
+  header {
+    flex-shrink: 0;
+  }
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  aside {
+    width: 100%;
+    height: 25dvh;
+    max-height: none;
+    flex: 0 0 25dvh;
+    overflow-y: auto;
+  }
+
+  #map {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+}
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
