@@ -132,26 +132,6 @@ function countHotelsForFilter(type, value) {
     return true;
   }).length;
 };
-
-  const field = fieldMap[type];
-
-  if (!field) return 0;
-
-  return hotels.filter(h => {
-    if (h[field] !== value) return false;
-
-    // Temporarily ignore selections in the same filter group
-    const originalSelection = selected[type];
-
-    selected[type] = new Set();
-
-    const result = matches(h);
-
-    selected[type] = originalSelection;
-
-    return result;
-  }).length;
-}
   
   
   function drawOptions(id, values, type, search = '') {
