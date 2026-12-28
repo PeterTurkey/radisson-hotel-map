@@ -88,8 +88,6 @@ const subHotelCount = hotels.filter(h =>
   matchesExcept(h, null, subKey) &&
   (h.services?.[service] || []).includes(sub)
 ).length;
-  
-  const subKey = JSON.stringify([service, sub]);
 
 const isSelected = selected.subs.has(subKey);
 
