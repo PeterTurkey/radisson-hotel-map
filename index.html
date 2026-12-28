@@ -75,7 +75,36 @@ const $=id=>document.getElementById(id), layer=L.markerClusterGroup({showCoverag
 let hotels=[],markers=[],selected={countries:new Set(),brands:new Set(),categories:new Set(),services:new Set(),subs:new Set()};
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function option(container,label,type,value){const l=document.createElement('label');l.className='option';const input=document.createElement('input');input.type='checkbox';input.checked=selected[type].has(value);input.addEventListener('change',()=>{if(input.checked)selected[type].add(value);else selected[type].delete(value);renderMarkers();drawActiveFilters();});l.append(input,document.createTextNode(label));container.append(l);}
-function drawOptions(id,values,type,search=''){const target=$(id);target.replaceChildren();let n=0;for(const value of values){if(!String(value).toLowerCase().includes(search.toLowerCase()))continue;option(target,value,type,value);n++;}if(!n){const e=document.createElement('p');e.className='empty';e.textContent='No matching options';target.append(e);}}
+
+  function countHotelsForFilter(type, value) {
+  const fieldMap = {
+    countries: 'country',
+    brands: 'brand',
+    categories: 'brandCategory'
+  };
+
+  const field = fieldMap[type];
+
+  if (!field) return 0;
+
+  return hotels.filter(h => {
+    if (h[field] !== value) return false;
+
+    // Temporarily ignore selections in the same filter group
+    const originalSelection = selected[type];
+
+    selected[type] = new Set();
+
+    const result = matches(h);
+
+    selected[type] = originalSelection;
+
+    return result;
+  }).length;
+}
+  
+  
+  function drawOptions(id,values,type,search=''){const target=$(id);target.replaceChildren();let n=0;for(const value of values){if(!String(value).toLowerCase().includes(search.toLowerCase()))continue;option(target,value,type,value);n++;}if(!n){const e=document.createElement('p');e.className='empty';e.textContent='No matching options';target.append(e);}}
 function drawServices(){const target=$('services'),query=$('serviceSearch').value.trim().toLowerCase();const openServices=new Set([...target.querySelectorAll('details[data-service]')].filter(d=>d.open).map(d=>d.dataset.service));const hadServices=target.querySelector('details[data-service]')!==null;target.replaceChildren();const serviceMap=new Map();for(const h of hotels){for(const [service,subs] of Object.entries(h.services||{})){if(!serviceMap.has(service))serviceMap.set(service,new Set());for(const sub of subs)serviceMap.get(service).add(sub);}}
  for(const [service,subSet] of [...serviceMap].sort((a,b)=>a[0].localeCompare(b[0]))){const subs=[...subSet].sort((a,b)=>a.localeCompare(b));const shown=subs.filter(s=>!query||s.toLowerCase().includes(query)||service.toLowerCase().includes(query));if(query&&!shown.length)continue;const d=document.createElement('details');d.dataset.service=service;d.open=!!query||(hadServices&&openServices.has(service));const summary=document.createElement('summary');const hotelCount = hotels.filter(h =>
   matchesExcept(h, service, null) &&
