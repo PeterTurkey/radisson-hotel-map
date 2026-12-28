@@ -141,6 +141,21 @@
 <script>
 'use strict';
 const map=L.map('map',{worldCopyJump:true}).setView([24,12],2);
+  // Keep the map aligned with its container on mobile
+const mapResizeObserver = new ResizeObserver(() => {
+  requestAnimationFrame(() => {
+    map.invalidateSize({
+      pan: false,
+      debounceMoveend: true
+    });
+  });
+});
+
+mapResizeObserver.observe(document.getElementById('map'));
+
+window.addEventListener('orientationchange', () => {
+  setTimeout(() => map.invalidateSize(), 300);
+});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const $=id=>document.getElementById(id), layer=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,chunkedLoading:true}).addTo(map);
 let hotels=[],markers=[],selected={countries:new Set(),brands:new Set(),categories:new Set(),services:new Set(),subs:new Set()};
