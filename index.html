@@ -288,6 +288,16 @@ if (subHotelCount === 0 && !isSelected) {
 function matches(h){const text=$('search').value.trim().toLowerCase();if(text&&!String(h.name+' '+h.country+' '+h.brand).toLowerCase().includes(text))return false;if(selected.countries.size&&!selected.countries.has(h.country))return false;if(selected.brands.size&&!selected.brands.has(h.brand))return false;if(selected.categories.size&&!selected.categories.has(h.brandCategory))return false;for(const s of selected.services)if(!Object.prototype.hasOwnProperty.call(h.services||{},s))return false;for(const item of selected.subs){const [s,sub]=JSON.parse(item);if(!(h.services?.[s]||[]).includes(sub))return false;}return true;}
 function drawActiveFilters(){const box=$('activeFilters');box.replaceChildren();const tags=document.createElement('div');tags.className='filter-tags';let total=0;for(const [type,set] of Object.entries(selected)){for(const value of set){total++;const b=document.createElement('button');b.type='button';b.className='filter-tag';let label=value;if(type==='subs'){const [service,sub]=JSON.parse(value);label=service+': '+sub;}else if(type==='services')label='Any '+value+' service';b.textContent=label+' ×';b.setAttribute('aria-label','Remove filter '+label);b.addEventListener('click',()=>{set.delete(value);drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries',$('countrySearch').value);drawOptions('brands',[...new Set(hotels.map(h=>h.brand))].sort(),'brands');drawOptions('categories',[...new Set(hotels.map(h=>h.brandCategory))].sort(),'categories');drawServices();renderMarkers();drawActiveFilters();});tags.append(b);}}if(total){const title=document.createElement('p');title.className='filter-note';title.textContent=total+' active filter'+(total===1?'':'s')+' (click a tag to remove)';box.append(title,tags);}}
 function renderMarkers() {
+  const sidebar = document.querySelector('aside');
+const sidebarScroll = sidebar.scrollTop;
+
+const filterScrollPositions = {};
+
+document.querySelectorAll('.options').forEach(el => {
+  if (el.id) {
+    filterScrollPositions[el.id] = el.scrollTop;
+  }
+});
   layer.clearLayers();
   let n = 0;
 
@@ -325,6 +335,14 @@ function renderMarkers() {
   );
 
   drawServices();
+  // Restore scroll positions after rebuilding filters
+sidebar.scrollTop = sidebarScroll;
+
+document.querySelectorAll('.options').forEach(el => {
+  if (el.id && filterScrollPositions[el.id] !== undefined) {
+    el.scrollTop = filterScrollPositions[el.id];
+  }
+});
 }
 function saveFilterUrl(){const state={};for(const [k,v] of Object.entries(selected))if(v.size)state[k]=[...v];const text=$('search').value.trim();if(text)state.search=text;const u=new URL(location.href);if(Object.keys(state).length)u.searchParams.set('filters',JSON.stringify(state));else u.searchParams.delete('filters');return u;}
 function loadFilterUrl(){try{const raw=new URL(location.href).searchParams.get('filters');if(!raw)return;const state=JSON.parse(raw);for(const [key,set] of Object.entries(selected)){if(Array.isArray(state[key]))for(const value of state[key])if(typeof value==='string')set.add(value);}if(typeof state.search==='string')$('search').value=state.search.slice(0,200);}catch(e){console.warn('Invalid shared filters ignored');}}
