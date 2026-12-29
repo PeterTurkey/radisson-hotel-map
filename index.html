@@ -596,8 +596,9 @@ if (subHotelCount === 0 && !isSelected) {
 
   return true;
 }
-function matches(h){
-  if ($('visibleAreaOnly').checked) {
+function matches(h, ignoreVisibleArea = false){
+  if (!ignoreVisibleArea && $('visibleAreaOnly').checked) {
+    
   const bounds = map.getBounds();
 
   if (!bounds.contains([h.latitude, h.longitude])) {
@@ -609,7 +610,8 @@ function drawActiveFilters(){const box=$('activeFilters');box.replaceChildren();
 
   function zoomToMatchingHotels() {
   const matchingMarkers = markers
-    .filter(({ hotel }) => matches(hotel))
+    .filter(({ hotel }) => matches(hotel, true))
+    
     .map(({ marker }) => marker);
 
   if (matchingMarkers.length === 0) return;
@@ -703,7 +705,7 @@ function init(data){hotels=data;loadFilterUrl();const all=(field)=>[...new Set(h
 });markers.push({hotel:h,marker});bounds.push([lat,lon]);}if(bounds.length)map.fitBounds(bounds,{padding:[25,25],maxZoom:5});renderMarkers();drawActiveFilters();}
 $('fitResults').addEventListener('click', () => {
   const matchingMarkers = markers
-    .filter(({ hotel }) => matches(hotel))
+    .filter(({ hotel }) => matches(hotel, true))
     .map(({ marker }) => marker);
 
   if (matchingMarkers.length === 0) {
