@@ -355,6 +355,24 @@ aside .option:has(input:disabled) {
 }
 
   
+
+/* Initial loading indicator */
+#initialLoading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 15px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  z-index: 1000;
+}
+
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout">
@@ -403,7 +421,12 @@ aside .option:has(input:disabled) {
 <details><summary>Brand category</summary><div id="categories" class="options"></div></details>
 <h2>Services &amp; sub-services</h2><p class="hint">Expand a service and select the amenities you need. All selected amenities must match.</p>
 <input id="serviceSearch" class="field" placeholder="Find a sub-service (e.g. Spa)" aria-label="Find sub-service">
-<div id="services"></div></aside><main id="map" aria-label="Interactive hotel map"></main></div>
+<div id="services"></div></aside>
+  <div id="initialLoading">
+  Loading hotels...
+</div>
+  
+  <main id="map" aria-label="Interactive hotel map"></main></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
@@ -760,7 +783,8 @@ function init(data){hotels=data;loadFilterUrl();const all=(field)=>[...new Set(h
   closeOnClick:true,
   autoPan:true,
   autoPanPadding:[30,30]
-});markers.push({hotel:h,marker});bounds.push([lat,lon]);}if(bounds.length)map.fitBounds(bounds,{padding:[25,25],maxZoom:5});renderMarkers();drawActiveFilters();}
+});markers.push({hotel:h,marker});bounds.push([lat,lon]);}if(bounds.length)map.fitBounds(bounds,{padding:[25,25],maxZoom:5});renderMarkers();drawActiveFilters();
+                   document.getElementById('initialLoading').style.display = 'none';}
 $('fitResults').addEventListener('click', () => {
   const matchingMarkers = markers
     .filter(({ hotel }) => matches(hotel, true))
@@ -853,5 +877,29 @@ $('clearNoResults').addEventListener('click', () => {
   
   
   $('reset').addEventListener('click',()=>{for(const set of Object.values(selected))set.clear();$('search').value='';$('serviceSearch').value='';$('countrySearch').value='';drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries');drawOptions('brands',[...new Set(hotels.map(h=>h.brand))].sort(),'brands');drawOptions('categories',[...new Set(hotels.map(h=>h.brandCategory))].sort(),'categories');drawServices();renderMarkers();drawActiveFilters();});
-fetch('./locations.json').then(r=>{if(!r.ok)throw Error('locations.json returned '+r.status);return r.json()}).then(init).catch(e=>{$('error').style.display='block';$('error').textContent='Could not load hotel data: '+e.message;$('counter').textContent='Data unavailable';});
+fetch('./locations.json')
+  .then(r => {
+    if (!r.ok) {
+      throw Error('locations.json returned ' + r.status);
+    }
+    return r.json();
+  })
+  .then(init)
+  .catch(e => {
+
+    // Display the existing error message
+    $('error').style.display = 'block';
+    $('error').textContent =
+      'Could not load hotel data: ' + e.message;
+
+    $('counter').textContent = 'Data unavailable';
+
+    // Update the initial loading message
+    const loadingMessage = document.getElementById('initialLoading');
+
+    if (loadingMessage) {
+      loadingMessage.textContent = 'Unable to load hotel data.';
+    }
+
+  });
 </script></body></html>
