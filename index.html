@@ -373,6 +373,22 @@ aside .option:has(input:disabled) {
   z-index: 1000;
 }
 
+
+/* Hotel data update information */
+.data-update {
+  margin-top: 25px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11px;
+  color: #64748b;
+  text-align: center;
+}
+
+.data-update strong {
+  color: #475569;
+  font-weight: 600;
+}
+  
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout">
@@ -421,7 +437,12 @@ aside .option:has(input:disabled) {
 <details><summary>Brand category</summary><div id="categories" class="options"></div></details>
 <h2>Services &amp; sub-services</h2><p class="hint">Expand a service and select the amenities you need. All selected amenities must match.</p>
 <input id="serviceSearch" class="field" placeholder="Find a sub-service (e.g. Spa)" aria-label="Find sub-service">
-<div id="services"></div></aside>
+<div id="services"></div>
+  <div class="data-update">
+  Hotel data last updated:
+  <strong>28 December 2026</strong>
+</div>
+  </aside>
   <div id="initialLoading">
   Loading hotels...
 </div>
