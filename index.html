@@ -210,7 +210,10 @@ function drawServices(){const target=$('services'),query=$('serviceSearch').valu
   matchesExcept(h, service, null) &&
   Object.prototype.hasOwnProperty.call(h.services || {}, service)
 ).length;
-summary.textContent = service + ' (' + hotelCount + ' hotels)';d.append(summary);const opts=document.createElement('div');opts.className='options';option(opts,'Any '+service+' service','services',service);for (const sub of shown) {
+summary.textContent = service + ' (' + hotelCount + ' hotels)';d.append(summary);const opts = document.createElement('div');
+opts.className = 'options';
+opts.id = 'service-' + service.replace(/[^a-zA-Z0-9]/g, '-');
+                                                                                      option(opts,'Any '+service+' service','services',service);for (const sub of shown) {
   const subKey = JSON.stringify([service, sub]);
 
 const subHotelCount = hotels.filter(h =>
