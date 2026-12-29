@@ -389,6 +389,30 @@ aside .option:has(input:disabled) {
   font-weight: 600;
 }
   
+/* How to use this map */
+.map-help {
+  margin-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+}
+
+.map-help summary {
+  font-weight: 600;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.help-content {
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.5;
+  padding: 8px 4px;
+}
+
+.help-content p {
+  margin: 8px 0;
+}
+  
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout">
@@ -438,6 +462,24 @@ aside .option:has(input:disabled) {
 <h2>Services &amp; sub-services</h2><p class="hint">Expand a service and select the amenities you need. All selected amenities must match.</p>
 <input id="serviceSearch" class="field" placeholder="Find a sub-service (e.g. Spa)" aria-label="Find sub-service">
 <div id="services"></div>
+    <details class="map-help">
+  <summary>❓ How to use this map</summary>
+
+  <div class="help-content">
+    <p><strong>Search:</strong> Find hotels by name, brand, country or brand category.</p>
+
+    <p><strong>Filters:</strong> Select countries, brands, services and sub-services to narrow your results.</p>
+
+    <p><strong>Map clusters:</strong> Click numbered circles to zoom into groups of hotels.</p>
+
+    <p><strong>Hotel details:</strong> Click a hotel marker to see its amenities and website link.</p>
+
+    <p><strong>Share results:</strong> Use the Share results button to copy a link containing your selected filters.</p>
+
+    <p><strong>Reset:</strong> Click Reset all filters to start a new search.</p>
+  </div>
+</details>
+    
   <div class="data-update">
   Hotel data last updated:
   <strong>28 December 2026</strong>
