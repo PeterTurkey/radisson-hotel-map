@@ -496,6 +496,12 @@ aside .option:has(input:disabled) {
   placeholder="Search matching hotels..."
   autocomplete="off"
 >
+   
+    <select id="hotelListSort" class="field">
+  <option value="default">Default order</option>
+  <option value="az">Hotel name (A–Z)</option>
+  <option value="za">Hotel name (Z–A)</option>
+</select>
     <div id="hotelList"></div>
 </details>
     
@@ -814,6 +820,20 @@ const filteredListHotels = matchingHotels.filter(({ hotel }) =>
     .includes(listSearch)
 );
 
+    const sortOrder = $('hotelListSort').value;
+
+if (sortOrder === 'az') {
+  filteredListHotels.sort((a, b) =>
+    a.hotel.name.localeCompare(b.hotel.name)
+  );
+}
+
+if (sortOrder === 'za') {
+  filteredListHotels.sort((a, b) =>
+    b.hotel.name.localeCompare(a.hotel.name)
+  );
+}
+
   $('hotelListCount').textContent = matchingHotels.length;
 
   const list = $('hotelList');
@@ -846,6 +866,8 @@ const filteredListHotels = matchingHotels.filter(({ hotel }) =>
 }
   
   $('hotelListSearch').addEventListener('input', updateHotelList);
+
+  $('hotelListSort').addEventListener('change', updateHotelList);
   
   function renderMarkers() {
   const loading = document.getElementById('filterLoading');
