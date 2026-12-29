@@ -661,7 +661,23 @@ $('fitResults').addEventListener('click', () => {
   }, 100);
 });
   $('share').addEventListener('click',async()=>{const u=saveFilterUrl();try{await navigator.clipboard.writeText(u.href);$('shareStatus').textContent='Link copied!';}catch(e){window.prompt('Copy this link:',u.href);$('shareStatus').textContent='Copy the link above to share your results.';}});
-$('search').addEventListener('input',renderMarkers);$('serviceSearch').addEventListener('input',drawServices);
+let searchZoomTimer;
+
+$('search').addEventListener('input', () => {
+
+  // Update results immediately
+  renderMarkers();
+
+  // Cancel the previous zoom timer
+  clearTimeout(searchZoomTimer);
+
+  // Zoom after the user stops typing
+  searchZoomTimer = setTimeout(() => {
+    zoomToMatchingHotels();
+  }, 600);
+
+});
+  $('serviceSearch').addEventListener('input',drawServices);
   
   $('countrySearch').addEventListener('input', () => {
   drawOptions(
