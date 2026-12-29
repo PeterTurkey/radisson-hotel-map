@@ -99,7 +99,11 @@ header h1 {
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
 <label for="search"><strong>Search hotels</strong></label><input id="search" class="field" placeholder="Search hotels, brands, countries..." autocomplete="off">
-<div class="actions"><button type="button" id="reset">Reset all filters</button><button type="button" id="share">Share results</button></div><p id="shareStatus" class="filter-note" aria-live="polite"></p><div id="activeFilters" aria-live="polite" aria-label="Active filters"></div>
+<div class="actions"><button type="button" id="reset">Reset all filters</button><button type="button" id="share">Share results</button>
+<button type="button" id="fitResults">
+  Show matching hotels
+</button>
+</div><p id="shareStatus" class="filter-note" aria-live="polite"></p><div id="activeFilters" aria-live="polite" aria-label="Active filters"></div>
 <details><summary>Country</summary><input id="countrySearch" class="field" placeholder="Find country…" aria-label="Find country"><div id="countries" class="options"></div></details>
 <details><summary>Brand</summary><div id="brands" class="options"></div></details>
 <details><summary>Brand category</summary><div id="categories" class="options"></div></details>
@@ -362,7 +366,24 @@ function init(data){hotels=data;loadFilterUrl();const all=(field)=>[...new Set(h
   autoPan:true,
   autoPanPadding:[30,30]
 });markers.push({hotel:h,marker});bounds.push([lat,lon]);}if(bounds.length)map.fitBounds(bounds,{padding:[25,25],maxZoom:5});renderMarkers();drawActiveFilters();}
-$('share').addEventListener('click',async()=>{const u=saveFilterUrl();try{await navigator.clipboard.writeText(u.href);$('shareStatus').textContent='Link copied!';}catch(e){window.prompt('Copy this link:',u.href);$('shareStatus').textContent='Copy the link above to share your results.';}});
+$('fitResults').addEventListener('click', () => {
+  const matchingMarkers = markers
+    .filter(({ hotel }) => matches(hotel))
+    .map(({ marker }) => marker);
+
+  if (matchingMarkers.length === 0) {
+    alert('No hotels match your current filters.');
+    return;
+  }
+
+  const bounds = L.featureGroup(matchingMarkers).getBounds();
+
+  map.fitBounds(bounds, {
+    padding: [30, 30],
+    maxZoom: 10
+  });
+});
+  $('share').addEventListener('click',async()=>{const u=saveFilterUrl();try{await navigator.clipboard.writeText(u.href);$('shareStatus').textContent='Link copied!';}catch(e){window.prompt('Copy this link:',u.href);$('shareStatus').textContent='Copy the link above to share your results.';}});
 $('search').addEventListener('input',renderMarkers);$('serviceSearch').addEventListener('input',drawServices);$('countrySearch').addEventListener('input',()=>drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries',$('countrySearch').value));$('reset').addEventListener('click',()=>{for(const set of Object.values(selected))set.clear();$('search').value='';$('serviceSearch').value='';$('countrySearch').value='';drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries');drawOptions('brands',[...new Set(hotels.map(h=>h.brand))].sort(),'brands');drawOptions('categories',[...new Set(hotels.map(h=>h.brandCategory))].sort(),'categories');drawServices();renderMarkers();drawActiveFilters();});
 fetch('./locations.json').then(r=>{if(!r.ok)throw Error('locations.json returned '+r.status);return r.json()}).then(init).catch(e=>{$('error').style.display='block';$('error').textContent='Could not load hotel data: '+e.message;$('counter').textContent='Data unavailable';});
 </script></body></html>
