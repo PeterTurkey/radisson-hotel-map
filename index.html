@@ -165,6 +165,115 @@ aside .filter-tag {
   color: #9a3412;
   width: 100%;
 }
+
+  /* STEP 21: Modern sidebar design */
+
+/* Sidebar background and spacing */
+aside {
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 18px;
+}
+
+/* Section headings */
+aside h2 {
+  color: #0f172a;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin: 20px 0 10px;
+}
+
+/* Filter categories */
+aside details {
+  border-top: none;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 0;
+}
+
+/* Expandable category headings */
+aside summary {
+  color: #334155;
+  font-weight: 600;
+  padding: 5px 2px;
+  border-radius: 5px;
+}
+
+aside summary:hover {
+  color: #2563eb;
+}
+
+/* Individual filter options */
+aside .option {
+  padding: 5px 7px;
+  margin: 2px 0;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+aside .option:hover {
+  background: #f1f5f9;
+}
+
+/* Checkboxes */
+aside .option input[type="checkbox"] {
+  accent-color: #2563eb;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Search fields */
+aside .field {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  transition: border-color 0.15s ease;
+}
+
+aside .field:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  outline: 2px solid #bfdbfe;
+}
+
+/* Buttons */
+aside button {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+/* Active filter tags */
+aside .filter-tag {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+aside .filter-tag:hover {
+  background: #dbeafe;
+}
+
+/* Disabled filter options */
+aside .option:has(input:disabled) {
+  opacity: 0.45;
+}
+
+/* Mobile adjustments */
+@media (max-width: 680px) {
+  aside {
+    padding: 12px;
+  }
+
+  aside details {
+    padding: 7px 0;
+  }
+
+  aside .option {
+    padding: 4px 5px;
+  }
+}
+  
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
