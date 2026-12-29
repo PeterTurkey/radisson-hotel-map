@@ -148,6 +148,23 @@ aside .filter-tag {
   font-size: 10px;
 }
   
+/* No-results message */
+#noResults {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: #9a3412;
+}
+
+#clearNoResults {
+  background: #ffffff;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  width: 100%;
+}
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
@@ -158,7 +175,13 @@ aside .filter-tag {
 </button>
 </div><p id="shareStatus" class="filter-note" aria-live="polite"></p><div id="filterLoading" style="display:none;">
   Updating hotel results...
-</div><div id="activeFilters" aria-live="polite" aria-label="Active filters"></div>
+</div><div id="noResults" style="display:none;">
+  <p>No hotels match your current filters.</p>
+  <button type="button" id="clearNoResults">
+    Clear all filters
+  </button>
+</div>
+  <div id="activeFilters" aria-live="polite" aria-label="Active filters"></div>
 <details><summary>Country</summary><input id="countrySearch" class="field" placeholder="Find country…" aria-label="Find country"><div id="countries" class="options"></div></details>
 <details><summary>Brand</summary><div id="brands" class="options"></div></details>
 <details><summary>Brand category</summary><div id="categories" class="options"></div></details>
@@ -381,6 +404,10 @@ document.querySelectorAll('.options').forEach(el => {
   $('counter').textContent =
     n + ' / ' + hotels.length + ' hotels';
 
+  const noResults = document.getElementById('noResults');
+
+noResults.style.display = n === 0 ? 'block' : 'none';
+
   const all = field =>
     [...new Set(hotels.map(h => h[field]).filter(Boolean))]
       .sort((a, b) => String(a).localeCompare(String(b)));
@@ -443,6 +470,10 @@ $('fitResults').addEventListener('click', () => {
   });
 });
   $('share').addEventListener('click',async()=>{const u=saveFilterUrl();try{await navigator.clipboard.writeText(u.href);$('shareStatus').textContent='Link copied!';}catch(e){window.prompt('Copy this link:',u.href);$('shareStatus').textContent='Copy the link above to share your results.';}});
-$('search').addEventListener('input',renderMarkers);$('serviceSearch').addEventListener('input',drawServices);$('countrySearch').addEventListener('input',()=>drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries',$('countrySearch').value));$('reset').addEventListener('click',()=>{for(const set of Object.values(selected))set.clear();$('search').value='';$('serviceSearch').value='';$('countrySearch').value='';drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries');drawOptions('brands',[...new Set(hotels.map(h=>h.brand))].sort(),'brands');drawOptions('categories',[...new Set(hotels.map(h=>h.brandCategory))].sort(),'categories');drawServices();renderMarkers();drawActiveFilters();});
+$('search').addEventListener('input',renderMarkers);$('serviceSearch').addEventListener('input',drawServices);$('countrySearch').addEventListener('input',()=>drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries',$('countrySearch').value
+                                                                                                                                                                         $('clearNoResults').addEventListener('click', () => {
+  $('reset').click();
+});
+  $('reset').addEventListener('click',()=>{for(const set of Object.values(selected))set.clear();$('search').value='';$('serviceSearch').value='';$('countrySearch').value='';drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries');drawOptions('brands',[...new Set(hotels.map(h=>h.brand))].sort(),'brands');drawOptions('categories',[...new Set(hotels.map(h=>h.brandCategory))].sort(),'categories');drawServices();renderMarkers();drawActiveFilters();});
 fetch('./locations.json').then(r=>{if(!r.ok)throw Error('locations.json returned '+r.status);return r.json()}).then(init).catch(e=>{$('error').style.display='block';$('error').textContent='Could not load hotel data: '+e.message;$('counter').textContent='Data unavailable';});
 </script></body></html>
