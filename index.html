@@ -273,10 +273,41 @@ aside .option:has(input:disabled) {
     padding: 4px 5px;
   }
 }
+
+  /* Mobile filter toggle */
+#toggleFilters {
+  display: none;
+}
+
+@media (max-width: 680px) {
+
+  #toggleFilters {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  aside.filters-collapsed {
+    display: none;
+  }
+
+  .layout:has(.filters-collapsed) #map {
+    height: 85dvh;
+  }
+
+}
   
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
-<div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
+<div id="error" class="notice" role="alert"></div><div class="layout"><button type="button" id="toggleFilters">
+  ☰ Show / Hide Filters
+</button><aside aria-label="Hotel filters">
 <label for="search"><strong>Search hotels</strong></label><input id="search" class="field" placeholder="Search hotels, brands, countries..." autocomplete="off">
 <div class="actions"><button type="button" id="reset">Reset all filters</button><button type="button" id="share">Share results</button>
 <button type="button" id="fitResults">
@@ -580,6 +611,16 @@ $('fitResults').addEventListener('click', () => {
     padding: [30, 30],
     maxZoom: 10
   });
+});
+
+  $('toggleFilters').addEventListener('click', () => {
+  const sidebar = document.querySelector('aside');
+
+  sidebar.classList.toggle('filters-collapsed');
+
+  setTimeout(() => {
+    map.invalidateSize();
+  }, 100);
 });
   $('share').addEventListener('click',async()=>{const u=saveFilterUrl();try{await navigator.clipboard.writeText(u.href);$('shareStatus').textContent='Link copied!';}catch(e){window.prompt('Copy this link:',u.href);$('shareStatus').textContent='Copy the link above to share your results.';}});
 $('search').addEventListener('input',renderMarkers);$('serviceSearch').addEventListener('input',drawServices);
