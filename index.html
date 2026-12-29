@@ -377,7 +377,9 @@ const WorldViewControl = L.Control.extend({
       'world-view-button'
     );
 
-    button.innerHTML = '🌍 World View';
+    button.innerHTML = '🌍 World View (0)';
+button.id = 'worldViewButton';
+    
     button.title = 'Return to world map';
 
     L.DomEvent.disableClickPropagation(button);
@@ -650,6 +652,12 @@ document.querySelectorAll('.options').forEach(el => {
 
   $('counter').textContent =
     n + ' / ' + hotels.length + ' hotels';
+
+    const worldButton = document.getElementById('worldViewButton');
+
+if (worldButton) {
+  worldButton.textContent = '🌍 World View (' + n + ')';
+}
 
     document.title = n + ' Hotels | Radisson Hotel Explorer';
 
