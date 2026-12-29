@@ -488,7 +488,15 @@ aside .option:has(input:disabled) {
   
   <details id="hotelListSection">
   <summary>🏨 Matching hotels (<span id="hotelListCount">0</span>)</summary>
-  <div id="hotelList"></div>
+  
+    <input
+  type="text"
+  id="hotelListSearch"
+  class="field"
+  placeholder="Search matching hotels..."
+  autocomplete="off"
+>
+    <div id="hotelList"></div>
 </details>
     
   <div id="activeFilters" aria-live="polite" aria-label="Active filters"></div>
@@ -796,12 +804,22 @@ function drawActiveFilters(){const box=$('activeFilters');box.replaceChildren();
   const matchingHotels = markers
     .filter(({ hotel }) => matches(hotel));
 
+    const listSearch = $('hotelListSearch').value
+  .trim()
+  .toLowerCase();
+
+const filteredListHotels = matchingHotels.filter(({ hotel }) =>
+  (hotel.name + ' ' + hotel.brand + ' ' + hotel.country)
+    .toLowerCase()
+    .includes(listSearch)
+);
+
   $('hotelListCount').textContent = matchingHotels.length;
 
   const list = $('hotelList');
   list.replaceChildren();
 
-  matchingHotels.slice(0, 50).forEach(({ hotel, marker }) => {
+  filteredListHotels.slice(0, 50).forEach(({ hotel, marker }) => {
 
     const item = document.createElement('div');
     item.className = 'hotel-list-item';
@@ -826,6 +844,8 @@ function drawActiveFilters(){const box=$('activeFilters');box.replaceChildren();
 
   });
 }
+  
+  $('hotelListSearch').addEventListener('input', updateHotelList);
   
   function renderMarkers() {
   const loading = document.getElementById('filterLoading');
