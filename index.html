@@ -473,10 +473,22 @@ $('fitResults').addEventListener('click', () => {
   });
 });
   $('share').addEventListener('click',async()=>{const u=saveFilterUrl();try{await navigator.clipboard.writeText(u.href);$('shareStatus').textContent='Link copied!';}catch(e){window.prompt('Copy this link:',u.href);$('shareStatus').textContent='Copy the link above to share your results.';}});
-$('search').addEventListener('input',renderMarkers);$('serviceSearch').addEventListener('input',drawServices);$('countrySearch').addEventListener('input',()=>drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries',$('countrySearch').value
-                                                                                                                                                                         $('clearNoResults').addEventListener('click', () => {
+$('search').addEventListener('input',renderMarkers);$('serviceSearch').addEventListener('input',drawServices);
+  
+  $('countrySearch').addEventListener('input', () => {
+  drawOptions(
+    'countries',
+    [...new Set(hotels.map(h => h.country))].sort(),
+    'countries',
+    $('countrySearch').value
+  );
+});
+
+$('clearNoResults').addEventListener('click', () => {
   $('reset').click();
 });
+  
+  
   $('reset').addEventListener('click',()=>{for(const set of Object.values(selected))set.clear();$('search').value='';$('serviceSearch').value='';$('countrySearch').value='';drawOptions('countries',[...new Set(hotels.map(h=>h.country))].sort(),'countries');drawOptions('brands',[...new Set(hotels.map(h=>h.brand))].sort(),'brands');drawOptions('categories',[...new Set(hotels.map(h=>h.brandCategory))].sort(),'categories');drawServices();renderMarkers();drawActiveFilters();});
 fetch('./locations.json').then(r=>{if(!r.ok)throw Error('locations.json returned '+r.status);return r.json()}).then(init).catch(e=>{$('error').style.display='block';$('error').textContent='Could not load hotel data: '+e.message;$('counter').textContent='Data unavailable';});
 </script></body></html>
