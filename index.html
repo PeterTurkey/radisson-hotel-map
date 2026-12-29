@@ -175,7 +175,8 @@ aside .filter-tag {
 </button>
 </div><p id="shareStatus" class="filter-note" aria-live="polite"></p><div id="filterLoading" style="display:none;">
   Updating hotel results...
-</div><div id="noResults" style="display:none;">
+</div>
+  <div id="noResults" style="display:none;">
   <p>No hotels match your current filters.</p>
   <button type="button" id="clearNoResults">
     Clear all filters
@@ -406,7 +407,9 @@ document.querySelectorAll('.options').forEach(el => {
 
   const noResults = document.getElementById('noResults');
 
-noResults.style.display = n === 0 ? 'block' : 'none';
+if (noResults) {
+  noResults.style.display = n === 0 ? 'block' : 'none';
+}
 
   const all = field =>
     [...new Set(hotels.map(h => h[field]).filter(Boolean))]
