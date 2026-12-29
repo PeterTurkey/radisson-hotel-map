@@ -342,9 +342,23 @@ function option(container,label,type,value){const l=document.createElement('labe
 drawActiveFilters();
 
 if (type === 'countries') {
+
+  // Collapse filters on mobile
+  if (window.innerWidth <= 680) {
+    const sidebar = document.querySelector('aside');
+
+    sidebar.classList.add('filters-collapsed');
+
+    setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+  }
+
+  // Zoom to matching hotels
   setTimeout(() => {
     zoomToMatchingHotels();
-  }, 150);
+  }, 200);
+
 }
                                                                                                                                                                                                                                                        });l.append(input,document.createTextNode(label));container.append(l);}
 
