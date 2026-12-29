@@ -327,6 +327,34 @@ aside .option:has(input:disabled) {
   }
 }
 
+  /* Search box with clear button */
+.search-wrapper {
+  position: relative;
+}
+
+.search-wrapper .field {
+  padding-right: 35px;
+}
+
+#clearSearch {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 20px;
+  padding: 2px 6px;
+  cursor: pointer;
+  display: none;
+}
+
+#clearSearch:hover {
+  color: #1e293b;
+}
+
+  
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout">
@@ -336,7 +364,19 @@ aside .option:has(input:disabled) {
 </button>
   
   <aside aria-label="Hotel filters">
-<label for="search"><strong>Search hotels</strong></label><input id="search" class="field" placeholder="Search hotels, brands, countries..." autocomplete="off">
+<label for="search"><strong>Search hotels</strong></label>
+    <div class="search-wrapper">
+  <input
+    id="search"
+    class="field"
+    placeholder="Search hotels, brands, countries..."
+    autocomplete="off"
+  >
+  <button type="button" id="clearSearch" aria-label="Clear search">
+    ×
+  </button>
+</div>
+
 <div class="actions"><button type="button" id="reset">Reset all filters</button><button type="button" id="share">Share results</button>
 <button type="button" id="fitResults">
   Show matching hotels
@@ -762,9 +802,27 @@ map.on('moveend', () => {
   
   
   $('share').addEventListener('click',async()=>{const u=saveFilterUrl();try{await navigator.clipboard.writeText(u.href);$('shareStatus').textContent='Link copied!';}catch(e){window.prompt('Copy this link:',u.href);$('shareStatus').textContent='Copy the link above to share your results.';}});
-let searchZoomTimer;
+
+  const clearSearchButton = document.getElementById('clearSearch');
+
+function updateClearSearchButton() {
+  clearSearchButton.style.display =
+    $('search').value ? 'block' : 'none';
+}
+
+clearSearchButton.addEventListener('click', () => {
+  $('search').value = '';
+  updateClearSearchButton();
+  renderMarkers();
+  $('search').focus();
+});
+  
+  
+  let searchZoomTimer;
 
 $('search').addEventListener('input', () => {
+
+  updateClearSearchButton();
 
   // Update results immediately
   renderMarkers();
