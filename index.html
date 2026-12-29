@@ -303,6 +303,30 @@ aside .option:has(input:disabled) {
 
 }
   
+/* World View map button */
+.world-view-button {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.world-view-button:hover {
+  background: #eff6ff;
+}
+
+@media (max-width: 680px) {
+  .world-view-button {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><button type="button" id="toggleFilters">
@@ -334,6 +358,33 @@ aside .option:has(input:disabled) {
 <script>
 'use strict';
 const map=L.map('map',{worldCopyJump:true}).setView([24,12],2);
+  // World View button
+const WorldViewControl = L.Control.extend({
+  options: {
+    position: 'topright'
+  },
+
+  onAdd: function () {
+    const button = L.DomUtil.create(
+      'button',
+      'world-view-button'
+    );
+
+    button.innerHTML = '🌍 World View';
+    button.title = 'Return to world map';
+
+    L.DomEvent.disableClickPropagation(button);
+
+    L.DomEvent.on(button, 'click', function () {
+      map.setView([24, 12], 2);
+    });
+
+    return button;
+  }
+});
+
+map.addControl(new WorldViewControl());
+  
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const $=id=>document.getElementById(id), layer=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,chunkedLoading:true}).addTo(map);
 let hotels=[],markers=[],selected={countries:new Set(),brands:new Set(),categories:new Set(),services:new Set(),subs:new Set()};
