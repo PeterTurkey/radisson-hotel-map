@@ -98,7 +98,7 @@ header h1 {
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout"><aside aria-label="Hotel filters">
-<label for="search"><strong>Search hotels</strong></label><input id="search" class="field" placeholder="Hotel name or city…" autocomplete="off">
+<label for="search"><strong>Search hotels</strong></label><input id="search" class="field" placeholder="Search hotels, brands, countries..." autocomplete="off">
 <div class="actions"><button type="button" id="reset">Reset all filters</button><button type="button" id="share">Share results</button></div><p id="shareStatus" class="filter-note" aria-live="polite"></p><div id="activeFilters" aria-live="polite" aria-label="Active filters"></div>
 <details><summary>Country</summary><input id="countrySearch" class="field" placeholder="Find country…" aria-label="Find country"><div id="countries" class="options"></div></details>
 <details><summary>Brand</summary><div id="brands" class="options"></div></details>
@@ -134,7 +134,12 @@ function countHotelsForFilter(type, value) {
 
     if (
       text &&
-      !String(h.name + ' ' + h.country + ' ' + h.brand)
+      !String(
+        h.name + ' ' + 
+        h.country + ' ' + 
+        h.brand + ' ' +
+        h.brandCategory
+      )
         .toLowerCase().includes(text)
     ) return false;
 
