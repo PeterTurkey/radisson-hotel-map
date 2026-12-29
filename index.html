@@ -329,9 +329,13 @@ aside .option:has(input:disabled) {
 
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
-<div id="error" class="notice" role="alert"></div><div class="layout"><button type="button" id="toggleFilters">
-  ☰ Show / Hide Filters
-</button><aside aria-label="Hotel filters">
+<div id="error" class="notice" role="alert"></div><div class="layout">
+  
+<button type="button" id="toggleFilters">
+  ☰ Filters (0 hotels)
+</button>
+  
+  <aside aria-label="Hotel filters">
 <label for="search"><strong>Search hotels</strong></label><input id="search" class="field" placeholder="Search hotels, brands, countries..." autocomplete="off">
 <div class="actions"><button type="button" id="reset">Reset all filters</button><button type="button" id="share">Share results</button>
 <button type="button" id="fitResults">
@@ -652,6 +656,12 @@ document.querySelectorAll('.options').forEach(el => {
 
   $('counter').textContent =
     n + ' / ' + hotels.length + ' hotels';
+
+    const mobileFilterButton = document.getElementById('toggleFilters');
+
+if (mobileFilterButton) {
+  mobileFilterButton.textContent = '☰ Filters (' + n + ' hotels)';
+}
 
     const worldButton = document.getElementById('worldViewButton');
 
