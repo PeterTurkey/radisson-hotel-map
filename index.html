@@ -342,7 +342,9 @@ function option(container,label,type,value){const l=document.createElement('labe
 drawActiveFilters();
 
 if (type === 'countries') {
-  zoomToMatchingHotels();
+  setTimeout(() => {
+    zoomToMatchingHotels();
+  }, 150);
 }
                                                                                                                                                                                                                                                        });l.append(input,document.createTextNode(label));container.append(l);}
 
