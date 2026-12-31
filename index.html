@@ -532,6 +532,29 @@ body.map-fullscreen #fullscreenMap {
   top: 10px;
   right: 10px;
 }
+
+/* Keep fullscreen button visible above Leaflet controls */
+#fullscreenMap {
+  position: absolute;
+  top: 60px;
+  right: 12px;
+  z-index: 10000;
+}
+
+body.map-fullscreen #fullscreenMap {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 10001;
+  display: block !important;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+  
   
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
