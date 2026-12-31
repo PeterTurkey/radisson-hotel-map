@@ -600,6 +600,12 @@ aside .option:has(input:disabled) {
 <script>
 'use strict';
 const map=L.map('map',{worldCopyJump:true}).setView([24,12],2);
+  
+  // Remove red highlight when a hotel popup closes
+map.on('popupclose', () => {
+  clearHotelHighlight();
+});
+  
   // World View button
 const WorldViewControl = L.Control.extend({
   options: {
@@ -886,6 +892,16 @@ function highlightHotelMarker(marker) {
   }).addTo(map);
 
 }
+
+  function clearHotelHighlight() {
+
+  if (highlightedMarker) {
+    map.removeLayer(highlightedMarker);
+    highlightedMarker = null;
+  }
+
+}
+  
   let hotelListLimit = 50;
   function updateHotelList() {
   const matchingHotels = markers
