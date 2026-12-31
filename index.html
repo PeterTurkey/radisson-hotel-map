@@ -882,7 +882,7 @@ if (sortOrder === 'za') {
     list.append(item);
 
   });
-}
+
 
 const loadMoreButton = $('loadMoreHotels');
 
@@ -890,7 +890,7 @@ loadMoreButton.style.display =
   filteredListHotels.length > hotelListLimit
     ? 'block'
     : 'none';  
-  
+}  
   $('hotelListSearch').addEventListener('input', updateHotelList);
 
   $('hotelListSort').addEventListener('change', updateHotelList);
