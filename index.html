@@ -533,12 +533,12 @@ aside .option:has(input:disabled) {
   <option value="za">Hotel name (Z–A)</option>
 </select>
     <div id="hotelList"></div>
-    <button type="button" id="loadMoreHotels" 
-      <button type="button" id="hotelListTop">
-  ↑ Back to top
-</button>
-    style="display:none;">
+<button type="button" id="loadMoreHotels" style="display:none;">
   Load more hotels
+</button>
+
+<button type="button" id="hotelListTop">
+  ↑ Back to top
 </button>
 </details>
     
@@ -913,16 +913,18 @@ loadMoreButton.style.display =
   $('hotelListSearch').addEventListener('input', updateHotelList);
 
   $('hotelListSort').addEventListener('change', updateHotelList);
-  $('loadMoreHotels').addEventListener
-    $('hotelListTop').addEventListener('click', () => {
+  // Load another 50 hotels
+$('loadMoreHotels').addEventListener('click', () => {
+  hotelListLimit += 50;
+  updateHotelList();
+});
+
+// Scroll hotel list back to the top
+$('hotelListTop').addEventListener('click', () => {
   $('hotelList').scrollTo({
     top: 0,
     behavior: 'smooth'
   });
-});
-  ('click', () => {
-  hotelListLimit += 50;
-  updateHotelList();
 });
   
   function renderMarkers() {
