@@ -485,7 +485,11 @@ aside .option:has(input:disabled) {
   text-align: center;
   border-bottom: 1px solid #e2e8f0;
 }
-
+/* Highlight selected hotel marker */
+.selected-hotel-marker {
+  filter: hue-rotate(140deg) saturate(1.8);
+  transform-origin: bottom center;
+}
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout">
@@ -856,6 +860,28 @@ function drawActiveFilters(){const box=$('activeFilters');box.replaceChildren();
     maxZoom: 10
   });
 }
+  
+  let selectedHotelMarker = null;
+  function highlightHotelMarker(marker) {
+
+  // Remove previous highlight
+  if (selectedHotelMarker) {
+    const oldIcon = selectedHotelMarker.getElement();
+
+    if (oldIcon) {
+      oldIcon.classList.remove('selected-hotel-marker');
+    }
+  }
+
+  // Highlight the newly selected marker
+  selectedHotelMarker = marker;
+
+  const icon = marker.getElement();
+
+  if (icon) {
+    icon.classList.add('selected-hotel-marker');
+  }
+}
   let hotelListLimit = 50;
   function updateHotelList() {
   const matchingHotels = markers
@@ -936,6 +962,8 @@ button.addEventListener('click', () => {
 
     // Open hotel popup
     marker.openPopup();
+    highlightHotelMarker(marker);
+    
 
   }, 150);
 
