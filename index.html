@@ -918,10 +918,28 @@ if (sortOrder === 'za') {
     button.type = 'button';
     button.textContent = 'Show on map';
 
-    button.addEventListener('click', () => {
-      map.setView(marker.getLatLng(), 12);
-      marker.openPopup();
-    });
+button.addEventListener('click', () => {
+
+  // Collapse filters on mobile
+  if (window.innerWidth <= 680) {
+    const sidebar = document.querySelector('aside');
+
+    sidebar.classList.add('filters-collapsed');
+  }
+
+  // Update map dimensions
+  setTimeout(() => {
+    map.invalidateSize();
+
+    // Zoom to selected hotel
+    map.setView(marker.getLatLng(), 12);
+
+    // Open hotel popup
+    marker.openPopup();
+
+  }, 150);
+
+});
 
     item.append(name, details, button);
     list.append(item);
