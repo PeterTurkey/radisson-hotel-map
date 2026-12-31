@@ -460,6 +460,21 @@ aside .option:has(input:disabled) {
   background: #dbeafe;
 }
 
+  #hotelListTop {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#hotelListTop:hover {
+  background: #e2e8f0;
+}
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout">
@@ -518,7 +533,11 @@ aside .option:has(input:disabled) {
   <option value="za">Hotel name (Z–A)</option>
 </select>
     <div id="hotelList"></div>
-    <button type="button" id="loadMoreHotels" style="display:none;">
+    <button type="button" id="loadMoreHotels" 
+      <button type="button" id="hotelListTop">
+  ↑ Back to top
+</button>
+    style="display:none;">
   Load more hotels
 </button>
 </details>
@@ -894,7 +913,14 @@ loadMoreButton.style.display =
   $('hotelListSearch').addEventListener('input', updateHotelList);
 
   $('hotelListSort').addEventListener('change', updateHotelList);
-  $('loadMoreHotels').addEventListener('click', () => {
+  $('loadMoreHotels').addEventListener
+    $('hotelListTop').addEventListener('click', () => {
+  $('hotelList').scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+  ('click', () => {
   hotelListLimit += 50;
   updateHotelList();
 });
