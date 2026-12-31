@@ -861,29 +861,30 @@ function drawActiveFilters(){const box=$('activeFilters');box.replaceChildren();
   });
 }
   
-  let selectedHotelMarker = null;
+let highlightedMarker = null;
+
 function highlightHotelMarker(marker) {
 
-  // Restore previous marker
-  if (selectedHotelMarker) {
-    selectedHotelMarker.setIcon(new L.Icon.Default());
+  // Remove the previous red marker
+  if (highlightedMarker) {
+    map.removeLayer(highlightedMarker);
   }
 
-  // Remember newly selected marker
-  selectedHotelMarker = marker;
-
-  // Create highlighted marker icon
-  const highlightedIcon = new L.Icon({
+  // Create a red marker
+  const redIcon = new L.Icon({
     iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
     shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-
     iconSize: [25, 41],
     iconAnchor: [12, 41],
     popupAnchor: [1, -34],
     shadowSize: [41, 41]
   });
 
-  marker.setIcon(highlightedIcon);
+  highlightedMarker = L.marker(marker.getLatLng(), {
+    icon: redIcon,
+    zIndexOffset: 1000
+  }).addTo(map);
+
 }
   let hotelListLimit = 50;
   function updateHotelList() {
@@ -1124,8 +1125,13 @@ $('fitResults').addEventListener('click', () => {
   sidebar.classList.toggle('filters-collapsed');
 
   setTimeout(() => {
-    map.invalidateSize();
-  }, 100);
+map.invalidateSize();
+
+map.setView(marker.getLatLng(), 12);
+
+highlightHotelMarker(marker);
+
+marker.openPopup();
 });
   // Update hotels when the visible-area filter changes
 $('visibleAreaOnly').addEventListener('change', () => {
