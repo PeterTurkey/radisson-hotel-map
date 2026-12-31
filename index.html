@@ -445,6 +445,21 @@ aside .option:has(input:disabled) {
   border: 1px solid #bfdbfe;
 }
 
+#loadMoreHotels {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+#loadMoreHotels:hover {
+  background: #dbeafe;
+}
+
 </style></head><body>
 <header><h1>Radisson Hotel Explorer</h1><span id="counter" aria-live="polite">Loading hotels…</span></header>
 <div id="error" class="notice" role="alert"></div><div class="layout">
@@ -503,6 +518,9 @@ aside .option:has(input:disabled) {
   <option value="za">Hotel name (Z–A)</option>
 </select>
     <div id="hotelList"></div>
+    <button type="button" id="loadMoreHotels" style="display:none;">
+  Load more hotels
+</button>
 </details>
     
   <div id="activeFilters" aria-live="polite" aria-label="Active filters"></div>
@@ -805,7 +823,7 @@ function drawActiveFilters(){const box=$('activeFilters');box.replaceChildren();
     maxZoom: 10
   });
 }
-  
+  let hotelListLimit = 50;
   function updateHotelList() {
   const matchingHotels = markers
     .filter(({ hotel }) => matches(hotel));
@@ -839,7 +857,8 @@ if (sortOrder === 'za') {
   const list = $('hotelList');
   list.replaceChildren();
 
-  filteredListHotels.slice(0, 50).forEach(({ hotel, marker }) => {
+  filteredListHotels.slice(0, hotelListLimit).forEach
+(({ hotel, marker }) => {
 
     const item = document.createElement('div');
     item.className = 'hotel-list-item';
@@ -864,12 +883,26 @@ if (sortOrder === 'za') {
 
   });
 }
+
+const loadMoreButton = $('loadMoreHotels');
+
+loadMoreButton.style.display =
+  filteredListHotels.length > hotelListLimit
+    ? 'block'
+    : 'none';  
   
   $('hotelListSearch').addEventListener('input', updateHotelList);
 
   $('hotelListSort').addEventListener('change', updateHotelList);
+  $('loadMoreHotels').addEventListener('click', () => {
+  hotelListLimit += 50;
+  updateHotelList();
+});
   
   function renderMarkers() {
+
+      hotelListLimit = 50;
+    
   const loading = document.getElementById('filterLoading');
 loading.style.display = 'block';
 
