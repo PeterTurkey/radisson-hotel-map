@@ -951,24 +951,25 @@ button.addEventListener('click', () => {
 
   // Collapse filters on mobile
   if (window.innerWidth <= 680) {
-    const sidebar = document.querySelector('aside');
-
-    sidebar.classList.add('filters-collapsed');
+    document.querySelector('aside')
+      .classList.add('filters-collapsed');
   }
 
-  // Update map dimensions
-  setTimeout(() => {
-    map.invalidateSize();
+  // Highlight the selected marker
+  highlightHotelMarker(marker);
 
-    // Zoom to selected hotel
-    map.setView(marker.getLatLng(), 12);
+  // Update map size
+  map.invalidateSize();
 
-    // Open hotel popup
-    marker.openPopup();
-    highlightHotelMarker(marker);
-    
+  // Move to the selected hotel
+  map.setView(marker.getLatLng(), 14);
 
-  }, 150);
+  // Reveal the marker after clustering finishes
+  map.once('moveend', () => {
+    layer.zoomToShowLayer(marker, () => {
+      marker.openPopup();
+    });
+  });
 
 });
 
