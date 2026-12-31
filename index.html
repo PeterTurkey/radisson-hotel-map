@@ -1119,20 +1119,16 @@ $('fitResults').addEventListener('click', () => {
   });
 });
 
-  $('toggleFilters').addEventListener('click', () => {
+$('toggleFilters').addEventListener('click', () => {
   const sidebar = document.querySelector('aside');
 
   sidebar.classList.toggle('filters-collapsed');
 
   setTimeout(() => {
-map.invalidateSize();
-
-map.setView(marker.getLatLng(), 12);
-
-highlightHotelMarker(marker);
-
-marker.openPopup();
+    map.invalidateSize();
+  }, 100);
 });
+  
   // Update hotels when the visible-area filter changes
 $('visibleAreaOnly').addEventListener('change', () => {
   renderMarkers();
