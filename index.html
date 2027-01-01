@@ -491,9 +491,9 @@ aside .option:has(input:disabled) {
 /* Fullscreen map button */
 #fullscreenMap {
   position: absolute;
-  top: 65px;
-  right: 10px;
-  z-index: 1000;
+  top: 60px;
+  right: 12px;
+  z-index: 10000;
   background: white;
   color: #1e293b;
   border: 1px solid #cbd5e1;
@@ -523,19 +523,6 @@ body.map-fullscreen #map {
   height: 100dvh !important;
   min-height: 0 !important;
   z-index: 9999;
-}
-
-body.map-fullscreen #fullscreenMap {
-  top: 10px;
-  right: 10px;
-}
-
-/* Keep fullscreen button visible above Leaflet controls */
-#fullscreenMap {
-  position: absolute;
-  top: 60px;
-  right: 12px;
-  z-index: 10000;
 }
 
 body.map-fullscreen #fullscreenMap {
