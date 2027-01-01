@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://radisson-hotel-map.89jrtvp55j.workers.dev/sitemap.xml
