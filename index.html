@@ -1168,6 +1168,8 @@ $('hotelListTop').addEventListener('click', () => {
   
   function renderMarkers() {
 
+    clearFilterCountCache();
+
       hotelListLimit = 50;
     
   const loading = document.getElementById('filterLoading');
