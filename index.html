@@ -1163,15 +1163,24 @@ document.querySelectorAll('.options').forEach(el => {
     filterScrollPositions[el.id] = el.scrollTop;
   }
 });
-  layer.clearLayers();
-  let n = 0;
+  // Clear existing map markers
+layer.clearLayers();
 
-  for (const { hotel, marker } of markers) {
-    if (matches(hotel)) {
-      layer.addLayer(marker);
-      n++;
-    }
+// Collect all matching markers
+const matchingMarkers = [];
+
+for (const { hotel, marker } of markers) {
+  if (matches(hotel)) {
+    matchingMarkers.push(marker);
   }
+}
+
+// Add matching markers in one batch
+layer.addLayers(matchingMarkers);
+
+// Update hotel count
+const n = matchingMarkers.length;
+    
 
   $('counter').textContent =
     n + ' / ' + hotels.length + ' hotels';
