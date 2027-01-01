@@ -788,8 +788,22 @@ if (type === 'countries') {
 
 }
                                                                                                                                                                                                                                                        });l.append(input,document.createTextNode(label));container.append(l);}
+// Cache for hotel filter counts
+const filterCountCache = new Map();
 
+function clearFilterCountCache() {
+  filterCountCache.clear();
+}
+
+  
 function countHotelsForFilter(type, value) {
+
+  const cacheKey = JSON.stringify([type, value]);
+
+if (filterCountCache.has(cacheKey)) {
+  return filterCountCache.get(cacheKey);
+}
+  
   const fieldMap = {
     countries: 'country',
     brands: 'brand',
@@ -799,7 +813,7 @@ function countHotelsForFilter(type, value) {
   const field = fieldMap[type];
   if (!field) return 0;
 
-  return hotels.filter(h => {
+const count = hotels.filter(h => {
     if (h[field] !== value) return false;
 
     const text = $('search').value.trim().toLowerCase();
@@ -847,9 +861,15 @@ function countHotelsForFilter(type, value) {
       }
     }
 
-    return true;
+       return true;
   }).length;
-};
+
+  // Store the calculated result
+  filterCountCache.set(cacheKey, count);
+
+  // Return the result
+  return count;
+}
   
   
   function drawOptions(id, values, type, search = '') {
